@@ -1,3 +1,4 @@
+import './Calculator.css';
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import {
@@ -27,6 +28,16 @@ const Calculator = () => {
     dispatch(inputDecimal());
   };
 
+  const handleBackspaceClick = () => {
+    if (state.waitingForSecondOperand) return;
+    
+    if (displayValue.length === 1) {
+      dispatch(clear());
+    } else {
+      dispatch(inputDigit({ digit: displayValue.slice(0, -1) || '0' }));
+    }
+  };
+
   return (
     <div className="calculator">
       <div className="calculator-display">{displayValue}</div>
@@ -51,7 +62,8 @@ const Calculator = () => {
         <button onClick={() => handleOperatorClick('=')}>=</button>
         <button onClick={() => handleOperatorClick('+')}>+</button>
 
-        <button onClick={handleClearClick}>C</button>
+        <button onClick={handleClearClick} className="clear-btn">AC</button>
+        <button onClick={handleBackspaceClick} className="clear-btn">⌫</button>
       </div>
     </div>
   );
