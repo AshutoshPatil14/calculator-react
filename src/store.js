@@ -55,6 +55,16 @@ const calculatorSlice = createSlice({
     clear: (state) => {
       Object.assign(state, initialState);
     },
+    backspace: (state) => {
+      if (state.waitingForSecondOperand) return;
+    
+      const currentValue = state.displayValue;
+      if (currentValue.length > 1) {
+        state.displayValue = currentValue.slice(0, -1);
+      } else {
+        state.displayValue = '0';
+      }
+    },
   },
 });
 
